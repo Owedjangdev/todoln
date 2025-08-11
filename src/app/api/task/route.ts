@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 export async function GET() {
 
   try {
-    const tasks = await prisma.Task.findMany({
+    const tasks = await prisma.task.findMany({
       orderBy: { createdAt: 'desc' }
     })
     return NextResponse.json(tasks)
@@ -26,7 +26,7 @@ export async function GET() {
 export async function POST(request: Request ) {
   try {
     const { title } = await request.json()
-    const task = await prisma.Task.create({
+    const task = await prisma.task.create({
       data: { title }
     })
     return NextResponse.json(task)
