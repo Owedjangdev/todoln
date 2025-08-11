@@ -4,19 +4,19 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 // PUT = mettre à jour une tâche
-export async function PUT(request: Request) {
+export async function PUT(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
   try {
-    const url = new URL(request.url);
-    const id = url.pathname.split('/').pop() || '';
-
     const { completed, title } = await request.json();
 
-    const task = await prisma.task.update({
-      where: { id }, // id est une string
+    const tasks = await prisma.task.update({
+      where: { id: params.id }, // id est une string
       data: { completed, title }
     });
 
-    return NextResponse.json(task);
+    return NextResponse.json(tasks);
 
   } catch (error) {
     console.error('Failed to update task:', error);
@@ -25,13 +25,13 @@ export async function PUT(request: Request) {
 }
 
 // DELETE = supprimer une tâche
-export async function DELETE(request: Request) {
+export async function DELETE(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
   try {
-    const url = new URL(request.url);
-    const id = url.pathname.split('/').pop() || '';
-
     await prisma.task.delete({
-      where: { id }
+      where: { id:  params.id} 
     });
 
     return NextResponse.json({ message: 'Tâche supprimée' });
